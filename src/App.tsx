@@ -239,7 +239,7 @@ function InvoiceApp() {
         </details>
       )}
 
-      <div className="workspace min-h-0 flex-1">
+      <div className="workspace flex-1">
         <section className="canvas-shell relative" aria-label={t('canvas.label')}>
           <div ref={containerRef} className="canvas-host" />
           {diagram.isBlank && (

@@ -124,7 +124,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
   align-items: stretch;
-  overflow: hidden;
+  /* A window too short for the canvas scrolls the page; nothing is clipped. */
+  min-height: 30rem;
 }
 
 /* The bpmn-js canvas is library UI and keeps a light surface in both themes. */
@@ -265,12 +266,10 @@
 }
 
 @media (max-width: 640px) {
+  /* Stays beside the palette at every height; the controls stack instead. */
   .prompt-bar {
-    top: auto;
-    bottom: 4.75rem;
-    left: 0.75rem;
-    right: 3.75rem;
-    transform: none;
+    left: calc(106px + 0.75rem);
+    right: 0.75rem;
     flex-wrap: wrap;
   }
 
@@ -291,7 +290,6 @@
 @media (max-width: 960px) {
   .workspace {
     display: block;
-    overflow: visible;
   }
 
   .canvas-shell,
