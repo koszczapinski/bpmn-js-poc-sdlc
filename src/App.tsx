@@ -1,6 +1,22 @@
-import { useRef, type ChangeEvent } from 'react'
+import { useRef, type ChangeEvent, type ReactNode } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
+import {
+  Download,
+  FilePlus,
+  FileText,
+  FolderOpen,
+  ImageDown,
+  Maximize,
+  Play,
+  Redo2,
+  ShieldCheck,
+  Sparkles,
+  Square,
+  Undo2,
+} from 'lucide-react'
 import { LanguageSwitch } from './components/LanguageSwitch'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { PropertiesPanel } from './components/PropertiesPanel'
@@ -34,26 +50,47 @@ function InvoiceApp() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="flex flex-col gap-3 border-b bg-card/90 px-4 py-3 backdrop-blur lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="mark" aria-hidden="true" />
-          <div>
-            <p className="text-[0.68rem] font-medium tracking-widest text-muted-foreground uppercase">
-              {t('app.kicker')}
+    <div className="flex min-h-screen flex-col bg-background text-foreground lg:h-screen">
+      <header className="border-b bg-card">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="mark" aria-hidden="true" />
+            <div>
+              <p className="text-[0.68rem] font-medium tracking-widest text-muted-foreground uppercase">
+                {t('app.kicker')}
+              </p>
+              <h1 className="text-xl leading-tight font-semibold tracking-tight">
+                {t('app.title')}
+              </h1>
+            </div>
+          </div>
+          <p className="hidden min-w-0 flex-1 text-xs text-muted-foreground xl:line-clamp-2">
+            {t('app.lede')}
+          </p>
+          <div className="ml-auto flex items-center gap-2">
+            <p
+              className="mr-1 flex items-center gap-1.5 text-xs text-muted-foreground"
+              role="status"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'size-2 rounded-full',
+                  diagram.phase === 'ready' && 'bg-primary',
+                  diagram.phase === 'loading' && 'animate-pulse bg-muted-foreground',
+                  diagram.phase === 'error' && 'bg-destructive',
+                )}
+              />
+              {diagram.phase === 'loading' && t('status.loading')}
+              {diagram.phase === 'ready' && t('status.ready')}
+              {diagram.phase === 'error' && t('status.error')}
             </p>
-            <h1 className="text-xl leading-tight font-semibold tracking-tight">{t('app.title')}</h1>
+            <LanguageSwitch />
+            <ThemeSwitch />
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 lg:justify-end">
-          <p className="mr-1 text-xs text-muted-foreground" role="status">
-            {diagram.phase === 'loading' && t('status.loading')}
-            {diagram.phase === 'ready' && t('status.ready')}
-            {diagram.phase === 'error' && t('status.error')}
-          </p>
-          <LanguageSwitch />
-          <ThemeSwitch />
-          <input
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 border-t bg-muted/40 px-4 py-2">
+          <Input
             ref={fileInputRef}
             type="file"
             accept=".bpmn,.xml,text/xml"
@@ -61,88 +98,119 @@ function InvoiceApp() {
             aria-label={t('toolbar.openFileLabel')}
             onChange={onFileChosen}
           />
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready}
-            onClick={() => void diagram.newDiagram()}
-          >
-            {t('toolbar.new')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            {t('toolbar.open')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready}
-            onClick={() => void diagram.openInvoiceSample()}
-          >
-            {t('toolbar.invoiceSample')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || !diagram.history.canUndo}
-            onClick={diagram.undo}
-          >
-            {t('toolbar.undo')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready || !diagram.history.canRedo}
-            onClick={diagram.redo}
-          >
-            {t('toolbar.redo')}
-          </Button>
-          <Button type="button" variant="outline" disabled={!ready} onClick={diagram.fit}>
-            {t('toolbar.fit')}
-          </Button>
-          <Button
-            type="button"
-            variant={diagram.isSimulation ? 'default' : 'outline'}
-            disabled={!ready}
-            onClick={diagram.toggleSimulation}
-          >
-            {diagram.isSimulation ? t('toolbar.simulationActive') : t('toolbar.simulation')}
-          </Button>
-          <Button
-            type="button"
-            disabled={!ready || diagram.validation.status === 'running'}
-            onClick={() => void diagram.validate()}
-          >
-            {diagram.validation.status === 'running'
-              ? t('toolbar.checking')
-              : t('toolbar.validate')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready}
-            onClick={() => void diagram.download()}
-          >
-            {t('toolbar.download')}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            disabled={!ready}
-            onClick={() => void diagram.downloadSvg()}
-          >
-            {t('toolbar.exportSvg')}
-          </Button>
+          <ToolbarGroup>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready}
+              onClick={() => void diagram.newDiagram()}
+            >
+              <FilePlus aria-hidden="true" />
+              {t('toolbar.new')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <FolderOpen aria-hidden="true" />
+              {t('toolbar.open')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready}
+              onClick={() => void diagram.openInvoiceSample()}
+            >
+              <FileText aria-hidden="true" />
+              {t('toolbar.invoiceSample')}
+            </Button>
+          </ToolbarGroup>
+          <ToolbarGroup>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready || !diagram.history.canUndo}
+              onClick={diagram.undo}
+            >
+              <Undo2 aria-hidden="true" />
+              {t('toolbar.undo')}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready || !diagram.history.canRedo}
+              onClick={diagram.redo}
+            >
+              <Redo2 aria-hidden="true" />
+              {t('toolbar.redo')}
+            </Button>
+          </ToolbarGroup>
+          <ToolbarGroup>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={!ready}
+              onClick={diagram.fit}
+            >
+              <Maximize aria-hidden="true" />
+              {t('toolbar.fit')}
+            </Button>
+            <Button
+              type="button"
+              variant={diagram.isSimulation ? 'default' : 'outline'}
+              size="sm"
+              disabled={!ready}
+              onClick={diagram.toggleSimulation}
+            >
+              {diagram.isSimulation ? <Square aria-hidden="true" /> : <Play aria-hidden="true" />}
+              {diagram.isSimulation ? t('toolbar.simulationActive') : t('toolbar.simulation')}
+            </Button>
+          </ToolbarGroup>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <ToolbarGroup>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!ready}
+                onClick={() => void diagram.download()}
+              >
+                <Download aria-hidden="true" />
+                {t('toolbar.download')}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!ready}
+                onClick={() => void diagram.downloadSvg()}
+              >
+                <ImageDown aria-hidden="true" />
+                {t('toolbar.exportSvg')}
+              </Button>
+            </ToolbarGroup>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!ready || diagram.validation.status === 'running'}
+              onClick={() => void diagram.validate()}
+            >
+              <ShieldCheck aria-hidden="true" />
+              {diagram.validation.status === 'running'
+                ? t('toolbar.checking')
+                : t('toolbar.validate')}
+            </Button>
+          </div>
         </div>
       </header>
-
-      <p className="border-b bg-muted/50 px-4 py-2.5 text-sm text-muted-foreground">
-        {t('app.lede')}
-      </p>
 
       {diagram.importError && (
         <Alert variant="destructive" className="mx-4 mt-3 w-auto">
@@ -171,7 +239,7 @@ function InvoiceApp() {
         </details>
       )}
 
-      <div className="workspace">
+      <div className="workspace min-h-0 flex-1">
         <section className="canvas-shell relative" aria-label={t('canvas.label')}>
           <div ref={containerRef} className="canvas-host" />
           {diagram.isBlank && (
@@ -186,16 +254,17 @@ function InvoiceApp() {
               <label className="prompt-label" htmlFor="diagram-prompt">
                 {t('prompt.label')}
               </label>
-              <input
+              <Input
                 id="diagram-prompt"
                 className="prompt-input"
                 type="text"
                 value={diagram.promptDraft}
                 onChange={(event) => diagram.setPromptDraft(event.target.value)}
               />
-              <button type="submit" disabled={!diagram.promptDraft.trim()}>
+              <Button type="submit" size="sm" disabled={!diagram.promptDraft.trim()}>
+                <Sparkles aria-hidden="true" />
                 {t('prompt.submit')}
-              </button>
+              </Button>
             </form>
           )}
           {diagram.phase === 'loading' && (
@@ -203,7 +272,7 @@ function InvoiceApp() {
               <p>{t('status.loading')}</p>
             </div>
           )}
-          <div className="absolute right-4 bottom-10 z-10 flex flex-col gap-1 rounded-md border bg-card/95 p-1 shadow-md backdrop-blur">
+          <div className="canvas-controls absolute right-4 bottom-10 z-10 flex flex-col gap-1 rounded-md border bg-card/95 p-1 shadow-md backdrop-blur">
             <Button
               type="button"
               variant="ghost"
@@ -260,4 +329,8 @@ function InvoiceApp() {
       </div>
     </div>
   )
+}
+
+function ToolbarGroup({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-1.5">{children}</div>
 }

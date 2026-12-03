@@ -1206,12 +1206,10 @@ describe('App', () => {
     expect(modeler.saveXML).toHaveBeenCalledTimes(savesBeforeEdit)
   })
 
-  it('AC-PROMPT-1: the prompt bar stays to the right of a two-column palette', () => {
+  it('AC-PROMPT-1: the prompt bar starts to the right of a two-column palette', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8')
     const rule = css.match(/\.prompt-bar\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(rule).toContain('right:')
-    expect(rule).not.toContain('left:')
-    expect(rule).toContain('106px')
+    expect(rule).toMatch(/left:\s*calc\(106px/)
   })
 
   it('AC-PROMPT-2: an empty or whitespace Prompt does not submit', async () => {
