@@ -1206,12 +1206,23 @@ describe('App', () => {
     expect(modeler.saveXML).toHaveBeenCalledTimes(savesBeforeEdit)
   })
 
-  it('AC-PROMPT-1: the prompt bar stays to the right of a two-column palette', () => {
+  it('AC-PROMPT-1: every prompt bar rule starts to the right of a two-column palette', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8')
-    const rule = css.match(/\.prompt-bar\s*\{[^}]*\}/)?.[0] ?? ''
-    expect(rule).toContain('right:')
-    expect(rule).not.toContain('left:')
-    expect(rule).toContain('106px')
+    // Includes the rules inside media queries: a narrow-screen override can cover the palette.
+    const rules = css.match(/\.prompt-bar\s*\{[^}]*\}/g) ?? []
+    const lefts = rules.flatMap((rule) => rule.match(/(?<![-\w])left:[^;]+/g) ?? [])
+    expect(lefts.length).toBeGreaterThan(0)
+    for (const left of lefts) expect(left).toMatch(/^left:\s*calc\(106px/)
+  })
+
+  it('AC-NAV-1: a short window scrolls to the canvas controls instead of clipping them', async () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8')
+    const rules = css.match(/\.workspace\s*\{[^}]*\}/g) ?? []
+    expect(rules.join('\n')).not.toMatch(/overflow:\s*hidden/)
+    expect(rules[0]).toMatch(/min-height:\s*30rem/)
+    await renderReady()
+    // A min-h-0 utility on the element would override that minimum.
+    expect(document.querySelector('.workspace')).not.toHaveClass('min-h-0')
   })
 
   it('AC-PROMPT-2: an empty or whitespace Prompt does not submit', async () => {
