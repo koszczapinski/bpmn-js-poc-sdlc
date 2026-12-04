@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "generatedBy": "uxproof",
+  "framework": "vite-react",
+  "workspace": false,
+  "styling": {
+    "system": "tailwind",
+    "tailwind": {
+      "version": "4",
+      "configFile": null
+    },
+    "tokenSources": [
+      {
+        "file": "src/styles.css",
+        "tokenCount": 61
+      }
+    ]
+  },
+  "libraries": {
+    "icons": ["lucide-react"]
+  },
+  "componentRoots": [
+    {
+      "dir": "src/components",
+      "fileCount": 10
+    }
+  ],
+  "nativeEquivalents": [
+    {
+      "element": "button",
+      "component": "Button"
+    },
+    {
+      "element": "input",
+      "component": "Input"
+    }
+  ],
+  "archetypes": [],
+  "warnings": [],
+  "counts": {
+    "tokens": 43,
+    "colorTokens": 36,
+    "components": 18,
+    "proposedColors": 0
+  }
+}

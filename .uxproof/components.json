@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Alert",
+    "file": "src/components/ui/alert.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "AlertDescription",
+    "file": "src/components/ui/alert.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "AlertTitle",
+    "file": "src/components/ui/alert.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "Badge",
+    "file": "src/components/ui/badge.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "Button",
+    "file": "src/components/ui/button.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "Card",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardAction",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardContent",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardDescription",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardFooter",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardHeader",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "CardTitle",
+    "file": "src/components/ui/card.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "Input",
+    "file": "src/components/ui/input.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "Label",
+    "file": "src/components/ui/label.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "LanguageSwitch",
+    "file": "src/components/LanguageSwitch.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "PropertiesPanel",
+    "file": "src/components/PropertiesPanel.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "ThemeSwitch",
+    "file": "src/components/ThemeSwitch.tsx",
+    "root": "src/components"
+  },
+  {
+    "name": "ValidationPanel",
+    "file": "src/components/ValidationPanel.tsx",
+    "root": "src/components"
+  }
+]
