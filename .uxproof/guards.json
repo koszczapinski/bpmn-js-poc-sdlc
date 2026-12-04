@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "exemptMarker": "design-skip",
+  "rules": [
+    {
+      "id": "no-raw-button-or-input",
+      "severity": "warning",
+      "files": [
+        "src/App.tsx",
+        "src/App.test.tsx",
+        "src/main.tsx",
+        "src/components/*.tsx",
+        "src/hooks/**/*.tsx",
+        "src/i18n/**/*.tsx",
+        "src/theme/**/*.tsx",
+        "src/lib/**/*.tsx",
+        "src/adapters/**/*.tsx",
+        "src/domain/**/*.tsx"
+      ],
+      "forbid": "<(button|input)\\b",
+      "fix": "Use <Button> or <Input> from src/components/ui.",
+      "why": "A raw control skips the shared focus, disabled, and theme behavior of Button and Input. The bpmn-js canvas is library DOM and is not in these files."
+    }
+  ]
+}
