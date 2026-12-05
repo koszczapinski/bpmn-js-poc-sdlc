@@ -175,6 +175,23 @@
   backdrop-filter: blur(6px);
 }
 
+/* The toolbar button turns token simulation on and off; the library toggle would cover the palette. */
+.canvas-host .bts-toggle-mode {
+  display: none;
+}
+
+/* With that toggle hidden, the simulation controls start where the palette does. */
+.canvas-host .bts-palette {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+
+/* The token counters sit beside the controls, not beside the hidden toggle. */
+.canvas-host .bts-scopes {
+  top: 0.9rem;
+  left: 3.5rem;
+}
+
 .canvas-host .djs-minimap,
 .canvas-host .djs-minimap .toggle {
   color: #15202b;

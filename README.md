@@ -4,6 +4,18 @@ A desktop-first proof of concept for a short technical demo. It opens a real BPM
 
 The check is not a BPMN 2.0 schema validator and this app does not execute processes. A diagram can pass and still be invalid BPMN, or be valid BPMN and still fail these rules. The rules are listed in [the spec](docs/specs/invoice-approval-poc.md).
 
+## Screenshots
+
+![Invoice approval diagram open in the editor, with the toolbar, element palette and side panel](docs/screenshots/overview.png)
+
+| Structure check                                                                                  | Token simulation                                                                                         |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| ![Two structural issues listed after the end event was deleted](docs/screenshots/validation.png) | ![A simulation token moving through the invoice approval process](docs/screenshots/token-simulation.png) |
+
+**Dark theme and Polish interface, with a user task selected**
+
+![Dark theme with Polish labels and the Manager approval task selected](docs/screenshots/dark-theme-polish.png)
+
 ## 3-minute demo
 
 1. **0:00 — Walk the path.** The diagram is already loaded. A clerk validates the invoice (`Clerk validation`). `Valid?` either loops through `Request clarification` or continues. `Amount > 1000 PLN?` sends amounts up to 1,000 PLN to automatic approval and larger amounts to a manager. Both paths archive the invoice and end. Automatic approval and archive are service tasks; the human steps are user tasks. The process is marked `isExecutable="false"` because nothing here runs it.

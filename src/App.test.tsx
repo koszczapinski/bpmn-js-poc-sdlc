@@ -1215,6 +1215,11 @@ describe('App', () => {
     for (const left of lefts) expect(left).toMatch(/^left:\s*calc\(106px/)
   })
 
+  it('AC-SIM-1: the library canvas toggle is not shown over the palette', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8')
+    expect(css).toMatch(/\.canvas-host \.bts-toggle-mode\s*\{[^}]*display:\s*none/)
+  })
+
   it('AC-NAV-1: a short window scrolls to the canvas controls instead of clipping them', async () => {
     const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8')
     const rules = css.match(/\.workspace\s*\{[^}]*\}/g) ?? []
