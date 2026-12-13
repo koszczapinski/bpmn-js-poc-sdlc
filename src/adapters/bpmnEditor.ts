@@ -117,15 +117,16 @@ function zeebeServiceTaskRule() {
   return { check }
 }
 
-const bpmnlintConfig = {
+export const bpmnlintConfig = {
   config: {
     rules: {
       'camunda/zeebe-service-task-definition': 'error',
     },
   },
   resolver: {
-    resolveRule(_pkg: string, name: string) {
-      if (name === 'camunda/zeebe-service-task-definition') {
+    // bpmnlint splits `camunda/<rule>` into the plugin package and the bare rule name.
+    resolveRule(pkg: string, name: string) {
+      if (pkg === 'bpmnlint-plugin-camunda' && name === 'zeebe-service-task-definition') {
         return zeebeServiceTaskRule
       }
       return null
