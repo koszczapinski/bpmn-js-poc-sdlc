@@ -78,7 +78,7 @@ npm run check        # typecheck, lint, format check, and tests
 npm run build
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, and `npm test` on pull requests and on pushes to `main`. There is no deploy step.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, and `npm test` on pull requests and on pushes to `main`. A second workflow (`.github/workflows/pages.yml`) runs the same checks on pushes to `main`, builds the app, and publishes it to [GitHub Pages](https://koszczapinski.github.io/bpmn-js-poc-sdlc/).
 
 ## Agent notes
 

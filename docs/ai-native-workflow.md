@@ -20,7 +20,7 @@ The intended loop for a behavior change is:
 | `npm test`             | local `npm run check`, and CI | Vitest, including the criteria below           |
 | CI install             | `.github/workflows/ci.yml`    | `npm ci` on Node 22, using `package-lock.json` |
 
-CI does not deploy and does not start a database or browser service.
+CI does not deploy and does not start a database or browser service. Publishing the static build to GitHub Pages is a separate workflow (`.github/workflows/pages.yml`) that runs only on `main`.
 
 ## What is policy or guidance, not a gate
 
