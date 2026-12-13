@@ -180,6 +180,6 @@ The interface is built from shadcn/ui components and has two themes: light (defa
 
 ### Live diagram linting
 
-**AC-LINT-1.** Given the modeler is started, then `bpmn-js-bpmnlint` is active with a Zeebe Service Task rule. When a Service Task lacks a non-empty `zeebe:taskDefinition` type, then the linter flags the element and displays an overlay on the canvas. When a valid job type is provided, the issue marker on that element disappears.
+**AC-LINT-1.** Given the modeler is started, then `bpmn-js-bpmnlint` is active with a Zeebe Service Task rule, configured as `camunda/zeebe-service-task-definition`, and its resolver finds that rule, so the linter reports no unknown rule. When a Service Task lacks a non-empty `zeebe:taskDefinition` type, then the linter flags the element and displays an overlay on the canvas. When a valid job type is provided, the issue marker on that element disappears.
 
 **AC-ARCH-1.** Given the source tree, when the architecture test reads it, then `src/domain` has no React, bpmn-js, diagram-js, `src/i18n`, or DOM parser usage, `DOMParser` appears only in the XML adapter, and bpmn-js imports appear only in the modeler adapter and `src/main.tsx`.

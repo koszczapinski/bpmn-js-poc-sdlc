@@ -30,3 +30,10 @@ declare module 'bpmn-moddle' {
     create(type: string, attrs?: Record<string, unknown>): Record<string, unknown>
   }
 }
+
+declare module 'bpmnlint/lib/linter' {
+  export default class Linter {
+    constructor(options: Record<string, unknown>)
+    lint(moddleRoot: unknown): Promise<Record<string, unknown[]>>
+  }
+}
